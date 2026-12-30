@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-win/
+.run-deps/
+venv/
+.pytest_cache/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Django local data and secrets
+.env
+.env.*
+.django-secret-key
+db.sqlite3
+db.sqlite3-*
+
+# Trained artifacts and user-supplied patient data
+model/*.pkl
+model/*.npy
+model/*.joblib
+model/uploads/
+DetectionApp/static/*.csv
+
+# Legacy local screenshot document and database script
+SCREENS.docx
+database.txt

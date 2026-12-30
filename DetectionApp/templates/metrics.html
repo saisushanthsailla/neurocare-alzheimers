@@ -1,0 +1,1 @@
+<div class="table-wrap"><table><thead><tr><th>Algorithm</th><th>Accuracy</th><th>Precision (macro)</th><th>Recall (macro)</th><th>F1 (macro)</th></tr></thead><tbody>{% for metric in metrics %}<tr><td><strong>{{ metric.name }}</strong></td>{% for score in metric.scores %}<td>{{ score }}%</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<div class="page-title"><div><p class="eyebrow">RESEARCH OVERVIEW</p><h1>Good to see you, {{ user.username }}.</h1><p>Manage your Alzheimer's detection research from one workspace.</p></div><a class="button" href="{% url 'Predict' %}">Start prediction <span>→</span></a></div>
+<section class="hero"><div><span class="pill">● Ensemble machine learning</span><h2>Early insights into<br>cognitive health.</h2><p>Analyze clinical and cognitive data with a seven-model voting ensemble to support Alzheimer's disease research.</p><a class="button light" href="{% url 'RunML' %}">Explore model performance →</a></div><div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="pulse">✚</div><span class="floating-chip">25 PCA components</span><span class="floating-chip secondary">7 classifiers</span></div></section>
+<div class="stat-grid">
+<div class="stat"><span class="stat-icon">▤</span><p>Patient records</p><strong>{{ records }}</strong><small>Current training dataset</small></div>
+<div class="stat"><span class="stat-icon amber">◈</span><p>Input features</p><strong>{{ features }}</strong><small>Clinical and lifestyle variables</small></div>
+<div class="stat"><span class="stat-icon purple">◎</span><p>Reduced dimensions</p><strong>{{ components }}</strong><small>Principal components</small></div>
+<div class="stat"><span class="stat-icon blue">▥</span><p>Ensemble models</p><strong>7</strong><small>Majority voting</small></div>
+</div>
+<div class="two-cols"><section class="card"><div class="section-head"><div><h2>Dataset distribution</h2><p>Diagnosis labels in your training data</p></div><a href="{% url 'LoadDataset' %}">View dataset →</a></div><div class="distribution"><div><span class="legend"><i class="green-dot"></i> No Alzheimer's</span><strong>{{ negative }}</strong></div><div><span class="legend"><i class="red-dot"></i> Alzheimer's detected</span><strong>{{ positive }}</strong></div></div><div class="stacked"><span style="flex:{{ negative }}"></span><span style="flex:{{ positive }}"></span></div><p class="muted">{{ dataset_name }}</p></section>
+<section class="card"><div class="section-head"><div><h2>Research workflow</h2><p>Follow the model development steps</p></div></div><div class="workflow"><a href="{% url 'LoadDataset' %}"><b>01</b><span>Load training dataset<small>Inspect and validate data</small></span>→</a><a href="{% url 'FeaturesExtraction' %}"><b>02</b><span>Extract features<small>Standardize and reduce dimensions</small></span>→</a><a href="{% url 'RunML' %}"><b>03</b><span>Train and evaluate<small>Compare classification models</small></span>→</a><a href="{% url 'Predict' %}"><b>04</b><span>Run predictions<small>Upload patient records</small></span>→</a></div></section></div>
+{% if metrics %}<section class="card"><h2>Latest model evaluation</h2>{% include "metrics.html" %}<a href="{% url 'RunML' %}">Full evaluation →</a></section>{% endif %}
+{% endblock %}
